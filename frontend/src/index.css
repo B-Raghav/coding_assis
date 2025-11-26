@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-notebook-bg: #f8f9fa;
+  --color-notebook-cell: #ffffff;
+  --color-notebook-border: #e0e0e0;
+  --color-notebook-accent: #007bff;
+
+  --font-mono: "Fira Code", monospace;
+  --font-sans: Inter, sans-serif;
+}
+
+body {
+  background-color: var(--color-notebook-bg);
+  color: #333;
+}
+
+@layer components {
+  .notebook-cell {
+    @apply bg-white border border-gray-200 rounded-md shadow-sm mb-4 overflow-hidden;
+  }
+
+  .cell-header {
+    @apply bg-gray-50 px-4 py-2 border-b border-gray-100 text-xs font-mono text-gray-500 flex justify-between items-center;
+  }
+
+  .cell-content {
+    @apply p-4;
+  }
+
+  .markdown-body p {
+    @apply mb-2;
+  }
+
+  .markdown-body pre {
+    @apply bg-gray-50 p-3 rounded-md overflow-x-auto my-2;
+  }
+
+  .markdown-body code {
+    @apply font-mono text-sm;
+  }
+}
